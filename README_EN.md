@@ -1,122 +1,125 @@
 <div align="center">
 
-# ⚡ Kiro Windows Autonomy
+<img src="docs/icon.svg" alt="Kiro Windows Autonomy" width="80" height="80" />
 
-<p>
-  <b>Rule-Driven User Permissions for Kiro IDE · Windows 11 / PowerShell Steering Ruleset · Automated Regression Suite</b>
-</p>
-<p>
-  <i>Eliminate prompt fatigue on routine builds and read-only checks while guarding credentials, OS directories, and destructive commands</i>
-</p>
+# Kiro Windows Autonomy
 
-<p>
-  <a href="./README.md"><b>简体中文</b></a> | <b>English</b>
-</p>
+**Rule-driven user permissions for Kiro IDE, Windows 11 / PowerShell engineering steering rules, and an automated regression test suite.**
 
-<p>
-  <a href="https://github.com/YOIMIYA66/kiro-windows-autonomy/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/YOIMIYA66/kiro-windows-autonomy/ci.yml?branch=main&label=CI%20Tests&logo=githubactions&logoColor=white" alt="CI Tests"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981?style=flat" alt="License"></a>
-  <a href="https://github.com/YOIMIYA66/kiro-windows-autonomy"><img src="https://img.shields.io/badge/Windows-10%20%7C%2011%2024H2-0078d4?logo=windows&logoColor=white" alt="Platform"></a>
-  <a href="https://github.com/YOIMIYA66/kiro-windows-autonomy"><img src="https://img.shields.io/badge/PowerShell-5.1%20%7C%207+-5391FE?logo=powershell&logoColor=white" alt="PowerShell"></a>
-  <a href="./tests/test_permissions.py"><img src="https://img.shields.io/badge/Regression-9%2F9%20Passed-22c55e" alt="Regression Tests"></a>
-  <a href="https://github.com/YOIMIYA66/AI-Net-Guard"><img src="https://img.shields.io/badge/Companion-AI--Net--Guard-8b5cf6?logo=shield&logoColor=white" alt="Companion AI-Net-Guard"></a>
-</p>
+Eliminate probabilistic prompt fatigue — routine builds and read-only checks run silently, while credentials, OS directories, and destructive commands pause for explicit confirmation.
+
+[![CI Tests](https://img.shields.io/github/actions/workflow/status/YOIMIYA66/kiro-windows-autonomy/ci.yml?branch=main&style=flat-square&label=CI&color=2ea043)](https://github.com/YOIMIYA66/kiro-windows-autonomy/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-3b82f6?style=flat-square)](LICENSE)
+[![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011%2024H2-1f232b?style=flat-square)](#installation--verification)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%7C%207+-0078D4?style=flat-square)](#steering-rules)
+[![Companion: AI-Net-Guard](https://img.shields.io/badge/Companion-AI--Net--Guard-059669?style=flat-square)](https://github.com/YOIMIYA66/AI-Net-Guard)
+
+[简体中文](README.md) · **English**
+
+[Advantages](#key-advantages) · [Decision Flow](#permission-decision-flow) · [Guarded Matrix](#what-is-guarded) · [Steering Rules](#steering-rules) · [AI-Net-Guard](#defense-in-depth-with-ai-net-guard) · [Install & Test](#installation--verification)
 
 </div>
 
----
-
 > [!IMPORTANT]
-> **Scope & Intent**: This configuration is a **convenience guardrail against accidental agent actions**, NOT a security sandbox or an OS-level security boundary. Pair it with OS permissions and kernel-level network isolation (such as [AI-Net-Guard](https://github.com/YOIMIYA66/AI-Net-Guard)) for real security boundaries.
+> **Scope & Intent**: This configuration is a **convenience guardrail against accidental agent actions**, NOT a security sandbox or OS security boundary. Pair it with OS permissions and kernel-level network isolation (such as [AI-Net-Guard](https://github.com/YOIMIYA66/AI-Net-Guard)) for real security boundaries.
 
 ---
 
-## 🚀 One-Shot AI Setup Prompt
-
-Already using **Kiro** (or another local coding agent)? Copy the prompt below and send it to your agent to **back up your existing `~/.kiro` setup → pull this repo → adapt it to your machine → run tests**:
-
-```text
-Please install and adapt https://github.com/YOIMIYA66/kiro-windows-autonomy for my Windows machine:
-1. Back up my existing `%USERPROFILE%\.kiro\settings` and `steering` folders as `.bak-YYYYMMDD`.
-2. Clone the repo and install `settings/permissions.yaml` and `steering/*.md` into `%USERPROFILE%\.kiro\`.
-3. Inspect my actually installed toolchain (Git/Go/Python/Node/etc.) to customize `windows-environment.md` (no missing tools or secrets), confirm any extra protected directories and reply-language preference with me, and remind me about `${CONTEXT7_API_KEY}` first-use approval if using MCP.
-4. Run `python -B -m unittest discover -s tests -v`, validate the installed YAML syntax, and report backup paths, changed files, and test results.
-```
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Zero-Interruption Routine Workflow</strong><br />
+      Replaces noisy probabilistic <code>evaluate</code> prompts with an <code>all: allow</code> baseline so builds, unit tests, and <code>Get-*</code> diagnostics run silently.
+    </td>
+    <td width="50%" valign="top">
+      <strong>Explicit Confirmation on Secrets &amp; Destructive Ops</strong><br />
+      Guards SSH/AWS/<code>.env</code> credentials, OS folders, and destructive commands across <code>fs_read</code>, <code>fs_write</code>, and <code>shell</code> — including lowercase PowerShell mirrors to mitigate case-sensitivity bypasses.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Windows / PowerShell Steering Hygiene</strong><br />
+      Four modular <code>steering/*.md</code> files enforce PS 5.1 compatibility, UTF-8 BOM / ASCII <code>.bat</code> encodings, evidence-first debugging, and <code>PSScriptAnalyzer</code> checks.
+    </td>
+    <td width="50%" valign="top">
+      <strong>9 Automated Regression Tests + CI Gate</strong><br />
+      Every change to <code>permissions.yaml</code> is validated by <code>tests/test_permissions.py</code> and GitHub Actions CI so guardrails never silently regress.
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 💡 Key Advantages
+## Key Advantages
 
-| Area | Default Behavior | With **Kiro Windows Autonomy** |
+| Pain Point | Default Behavior | With Kiro Windows Autonomy |
 | :--- | :--- | :--- |
-| **Prompt Fatigue** | Probabilistic `evaluate` classifier interrupts builds and read-only checks | Blanket `all: allow` keeps **routine coding & read-only diagnostics silent**, pausing only on risky operations |
-| **Secret Boundaries** | Opaque classifier heuristics around credentials and OS folders | Explicit `fs_read` + `fs_write` `ask` lists guard keys, tokens, and core Windows directories |
-| **Case Bypass Pitfall** | Case-sensitive `shell` matching misses lowercase `set-acl` when `Set-Acl *` is listed | Mirrors standard PowerShell cmdlets in **lowercase** plus `cmd /c` / `/C` wrappers to mitigate known bypasses |
-| **Windows Encoding** | Agents mix PS 7 syntax (`??`, `&&`) or write BOM-less UTF-8 scripts that break under CP936 | Enforces **PS 5.1** compatibility, **UTF-8 BOM / ASCII `.bat`**, and `PSScriptAnalyzer` verification |
-| **Maintainability** | Hand-editing YAML rules can silently break glob matches | Backed by **9 automated `unittest` regression checks + GitHub Actions CI** |
+| **Prompt Fatigue** | Probabilistic `evaluate` classifier interrupts builds and read-only checks | `all: allow` baseline keeps routine work silent, pausing only on high-risk actions |
+| **Secret Boundaries** | Opaque classifier heuristics around credentials and OS folders | Explicit `fs_read` + `fs_write` `ask` lists guard keys, tokens, and core Windows paths |
+| **Case Bypass Pitfall** | Case-sensitive `shell` rules miss lowercase `set-acl` when `Set-Acl *` is listed | Mirrors common PowerShell cmdlets in lowercase plus `cmd /c` / `/C` wrappers |
+| **Windows Encoding** | Agents mix PS 7 syntax or write BOM-less UTF-8 scripts that break on CP936 | Enforces **PS 5.1**, **UTF-8 BOM / ASCII `.bat`**, and `PSScriptAnalyzer` verification |
+| **Maintainability** | Hand-editing YAML rules can silently break glob matches | Protected by **9 `unittest` regression checks + GitHub Actions CI** |
 
 ---
 
-## 📐 How Permissions Work
+## Permission Decision Flow
 
-Kiro resolves tool calls with **`deny > ask > allow > evaluate`** precedence. Normal work passes silently via the baseline rule, while risky actions hit explicit `ask` lists:
+Kiro evaluates tool calls with **`deny > ask > allow > evaluate`** precedence. Routine actions pass silently while risky calls hit explicit `ask` rules:
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./docs/archify-workflow-dark-en.png" />
-    <img src="./docs/archify-workflow-light-en.png" alt="Kiro Windows Autonomy Decision Flow" width="920" />
+    <source media="(prefers-color-scheme: dark)" srcset="docs/archify-workflow-dark-en.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/archify-workflow-light-en.png" />
+    <img src="docs/archify-workflow-light-en.png" alt="Kiro Windows Autonomy Permission Decision Flow" width="100%" />
   </picture>
 </p>
-<p align="center">
-  <sub>💡 <i>Architecture diagram rendered by <a href="https://github.com/tt-a1i/archify">Archify</a> · Open <a href="./docs/kiro-workflow-en.html"><code>docs/kiro-workflow-en.html</code></a> in your browser for the full interactive trace</i></sub>
-</p>
 
-### ⚡ In Action
+<sub>Adapts automatically to light/dark themes · Open <a href="docs/kiro-workflow-en.html"><code>docs/kiro-workflow-en.html</code></a> locally for the interactive trace.</sub>
 
 ```powershell
-# ✅ Runs silently (zero prompt interruptions)
+# Runs silently (allow)
 git status; git diff; git restore --staged .
 go test ./...; pytest; Get-NetFirewallRule
 
-# 🛑 Stops and prompts for confirmation (ask)
+# Pauses for confirmation (ask)
 cat ~/.ssh/id_ed25519        # Reading private keys
-remove-item -recurse ./src   # Deleting files (lowercase bypass mitigated)
+remove-item -recurse ./src   # File deletion (lowercase bypass mitigated)
 git reset --hard HEAD~1      # Discarding working-tree history
 cmd /C "del /f /q *"         # Inline interpreter wrapper
 ```
 
 ---
 
-## 🛡️ What Is Guarded
+## What Is Guarded
 
 | Capability | Prompts for Confirmation (`ask`) | Runs Silently (`allow` / `exclude`) |
 | :--- | :--- | :--- |
-| **Read Secrets (`fs_read`)** | SSH / AWS / Kube / Docker credentials, `.env`, private keys/certs (`.pem` / `.key` / `.pfx` / `.p12`), Git & GitHub CLI credentials | `.env.example`, regular source code and docs |
+| **Read Secrets (`fs_read`)** | SSH / AWS / Kube / Docker credentials, `.env`, private keys/certs (`.pem`/`.key`/`.pfx`/`.p12`), Git & `gh` credentials | `.env.example`, regular source code and docs |
 | **Write OS / Config (`fs_write`)** | All credential paths above, `~/.gitconfig`, `C:/Windows`, `Program Files`, `ProgramData` (plus optional protected dirs) | `.env.example`, workspace code (and e.g. `logs/**` if opted in) |
 | **System & Net (`shell`)** | Destructive file ops (`rm` / `Remove-Item` / `robocopy /MIR`), disk/boot/power, registry/ACL (`Set-Acl` / `icacls`), services, firewall/DNS/route edits (incl. lowercase mirrors) | Read-only diagnostics (`Get-*`, `netsh ... show`, `reg query`), builds & tests |
-| **Git & Wrappers (`shell`)** | `git reset --hard` / `clean` / `push --force` / `restore --worktree`, `taskkill` / `Stop-Process`, `RunAs` elevation, `powershell -Command/-EncodedCommand`, `cmd /c` & `/C` | `git restore --staged *`, `git status` / `diff` / `commit` |
+| **Git & Wrappers (`shell`)** | `git reset --hard` / `clean` / `push --force` / `restore --worktree`, `taskkill` / `Stop-Process`, `RunAs`, `powershell -Command/-EncodedCommand`, `cmd /c` & `/C` | `git restore --staged *`, `git status` / `diff` / `commit` |
 
 > [!WARNING]
-> **Limitations (Not a Security Sandbox)**
-> - **Case-sensitivity**: Lowercase mirrors **mitigate known all-lowercase bypasses**, but Kiro's case-sensitive glob matching still leaves mixed-case variants (such as `sEt-aCl` or `CmD /c`) uncovered.
-> - **Static text matching**: Rules inspect command strings only and cannot audit `.ps1` / `.bat` / `.py` script internals, full-path/aliased binaries, or variable indirection (`Set-Acl $k`).
-> - **Network capability**: Per [Kiro's permissions documentation](https://kiro.dev/docs/permissions/), `capability: all` **does not include `sandbox_network`**.
+> **Known Limitations (Not a Security Sandbox)**:
+> - **Case-sensitivity**: Lowercase mirrors mitigate known all-lowercase bypasses, but Kiro's case-sensitive glob matching still leaves mixed-case variants (`sEt-aCl`) uncovered.
+> - **Static text matching**: Inspects command text only; cannot audit script internals, aliased/full-path binaries, or variable indirection.
+> - **Network isolation**: Per [Kiro's permissions docs](https://kiro.dev/docs/permissions/), `capability: all` **does not include `sandbox_network`**.
 
 ---
 
-## 🧭 Steering Rules
+## Steering Rules
 
-Four modular files under [`steering/`](steering/) enforce Windows-aware engineering hygiene:
+Four modular files under [`steering/`](steering/) enforce Windows-aware engineering discipline:
 
 | File | Scope | Key Rules |
 | :--- | :--- | :--- |
-| [`engineering-principles.md`](steering/engineering-principles.md) | `always` | Evidence-based diagnosis before fixes; no swallowed errors (`catch {}`, `2>$null`); no faking tests; backup before replacing configs |
-| [`powershell-and-batch.md`](steering/powershell-and-batch.md) | `*.ps1` / `*.bat` | Enforces **PowerShell 5.1** syntax; UTF-8 BOM for `.ps1` and ASCII+CRLF for `.bat`; runs `PSScriptAnalyzer` on every edit |
-| [`windows-environment.md`](steering/windows-environment.md) | `always` | Prohibits wrapping commands in `pwsh -Command` / `cmd /c`; CP936 console encoding guidance; read-only network/firewall boundaries |
-| [`personal-preferences.md`](steering/personal-preferences.md) | `always` | Simplified Chinese replies (keeping code/paths verbatim); plan before touching ≥3 files or system settings; verification report format |
+| [`engineering-principles.md`](steering/engineering-principles.md) | `always` | Evidence-first diagnosis; no swallowed errors (`catch {}`, `2>$null`); no faking tests; backup before editing configs |
+| [`powershell-and-batch.md`](steering/powershell-and-batch.md) | `*.ps1` / `*.bat` | Enforces **PowerShell 5.1** compatibility; UTF-8 BOM for `.ps1`, ASCII+CRLF for `.bat`; `PSScriptAnalyzer` on every edit |
+| [`windows-environment.md`](steering/windows-environment.md) | `always` | Prohibits wrapping commands in `pwsh -Command` / `cmd /c`; CP936 console guidance; read-only firewall/proxy boundaries |
+| [`personal-preferences.md`](steering/personal-preferences.md) | `always` | Simplified Chinese replies (keeping code/paths verbatim); plan before ≥3 files or system edits; verification report format |
 
 <details>
-<summary>📋 View the built-in PowerShell verification commands from <code>powershell-and-batch.md</code></summary>
+<summary><strong>View built-in PowerShell verification commands from <code>powershell-and-batch.md</code></strong></summary>
 
 ```powershell
 # 1. Syntax parse check
@@ -124,7 +127,7 @@ $errs = $null
 [void][System.Management.Automation.Language.Parser]::ParseFile('<file>', [ref]$null, [ref]$errs)
 $errs
 
-# 2. Lint and PowerShell 5.1 / 7.0 syntax compatibility check
+# 2. Lint and PowerShell 5.1 / 7.0 compatibility check
 Invoke-ScriptAnalyzer -Path '<file>' -Severity Warning,Error
 Invoke-ScriptAnalyzer -Path '<file>' -Settings @{
     IncludeRules = @('PSUseCompatibleSyntax')
@@ -136,15 +139,11 @@ Invoke-ScriptAnalyzer -Path '<file>' -Settings @{
 
 ---
 
-## 🛡️ Defense-in-Depth with AI-Net-Guard
+## Defense-in-Depth with AI-Net-Guard
 
-Since `permissions.yaml` only inspects Kiro-level commands, pairing it with **[AI-Net-Guard](https://github.com/YOIMIYA66/AI-Net-Guard)** (a zero-resident Windows 11 kernel WFP static firewall & DNS/IPv6 leak shield) provides real kernel-layer network enforcement alongside TUN proxies.
-
-Uncomment these lines under `fs_write` in [`settings/permissions.yaml`](settings/permissions.yaml) to prevent AI agents from altering its firewall scripts or configs:
+Since `permissions.yaml` inspects Kiro-level command text only, pairing it with **[AI-Net-Guard](https://github.com/YOIMIYA66/AI-Net-Guard)** (zero-resident Windows 11 kernel WFP static firewall & DNS/IPv6 leak shield) provides real kernel-level network enforcement alongside TUN proxies. Uncomment these lines under `fs_write` in [`settings/permissions.yaml`](settings/permissions.yaml) to guard its runtime folder:
 
 ```yaml
-      # Optional: Protect network guard & proxy runtime directories
-      # (e.g. if using https://github.com/YOIMIYA66/AI-Net-Guard)
       - "C:/AI-Net-Guard/**"
     exclude:
       - "**/.env.example"
@@ -153,58 +152,51 @@ Uncomment these lines under `fs_write` in [`settings/permissions.yaml`](settings
 
 ---
 
-## 📦 Manual Installation
+## Installation & Verification
 
-> [!TIP]
-> The commands below automatically back up your existing `settings` and `steering` folders with a timestamp before copying.
+### Option A: One-Shot AI Setup Prompt
+
+<details open>
+<summary><strong>Copy this prompt to Kiro or another local coding agent</strong></summary>
+
+```text
+Please install and adapt https://github.com/YOIMIYA66/kiro-windows-autonomy for my Windows machine:
+1. Back up my existing `%USERPROFILE%\.kiro\settings` and `steering` folders as `.bak-YYYYMMDD`.
+2. Clone the repo and install `settings/permissions.yaml` and `steering/*.md` into `%USERPROFILE%\.kiro\`.
+3. Inspect my actually installed toolchain (Git/Go/Python/Node/etc.) to customize `windows-environment.md` (no missing tools or secrets), confirm any extra protected directories and reply-language preference with me, and remind me about `${CONTEXT7_API_KEY}` first-use approval if using MCP.
+4. Run `python -B -m unittest discover -s tests -v`, validate the installed YAML syntax, and report backup paths, changed files, and test results.
+```
+
+</details>
+
+<details>
+<summary><strong>Option B: Manual PowerShell Installation &amp; Regression Tests</strong></summary>
 
 ```powershell
-# 1. Back up existing configuration
+# 1. Back up existing configuration with timestamp
 $kiroDir = "$env:USERPROFILE\.kiro"
 $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
 if (Test-Path "$kiroDir\settings") { Copy-Item -Recurse "$kiroDir\settings" "$kiroDir\settings.bak-$stamp" }
 if (Test-Path "$kiroDir\steering") { Copy-Item -Recurse "$kiroDir\steering" "$kiroDir\steering.bak-$stamp" }
 
-# 2. Clone repo and install permissions.yaml + steering rules
+# 2. Clone and install
 git clone https://github.com/YOIMIYA66/kiro-windows-autonomy.git
 cd kiro-windows-autonomy
 New-Item -ItemType Directory -Force -Path "$kiroDir\settings", "$kiroDir\steering" | Out-Null
 Copy-Item .\settings\permissions.yaml "$kiroDir\settings\permissions.yaml"
 Copy-Item .\steering\*.md "$kiroDir\steering\"
-```
 
-Two quick post-install tweaks:
-- **Tailor environment & paths**: Update `## Toolchain` and `## Protected locations` in `%USERPROFILE%\.kiro\steering\windows-environment.md` (and reply language in `personal-preferences.md`), and uncomment any local service paths in `permissions.yaml`.
-- **MCP env vars (optional)**: If adapting [`settings/mcp.example.json`](settings/mcp.example.json), set `CONTEXT7_API_KEY` in your environment first; **Kiro prompts for approval the first time an unapproved environment variable is referenced by an MCP server**. See [`settings/kiroignore.example`](settings/kiroignore.example) for ignoring local node DBs/keys.
-
----
-
-## 📂 Structure & Regression Tests
-
-```text
-.
-├── .github/workflows/ci.yml           # GitHub Actions CI for regression tests
-├── settings/
-│   ├── permissions.yaml               # Kiro user-level rule-driven permissions
-│   ├── kiroignore.example             # Ignore template for node DBs and private keys
-│   └── mcp.example.json               # MCP example with env-var authorization
-├── steering/                          # Windows / PowerShell / engineering rules
-└── tests/test_permissions.py          # 9 automated rule-matching regression tests
-```
-
-Run the regression suite after editing `permissions.yaml` (`PyYAML` required):
-
-```powershell
+# 3. Run all 9 regression tests (requires PyYAML)
 python -m pip install pyyaml
 python -B -m unittest discover -s tests -v
 ```
 
+After installing, tailor `windows-environment.md` to your local toolchain and protected directories. See [`settings/mcp.example.json`](settings/mcp.example.json) for env-var MCP setup and [`settings/kiroignore.example`](settings/kiroignore.example) for ignoring local sensitive files.
+
+</details>
+
 ---
 
-<div align="center">
+## License
 
-**[MIT License](LICENSE)** © 2026 [YOIMIYA66](https://github.com/YOIMIYA66)
-
-If this setup saved you from Kiro prompt fatigue on Windows, consider leaving a ⭐ Star and checking out [AI-Net-Guard](https://github.com/YOIMIYA66/AI-Net-Guard)!
-
-</div>
+Released under the [MIT License](LICENSE).

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Kiro Windows Autonomy logo">
+  <defs>
+    <linearGradient id="kwaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B1D29"/>
+      <stop offset="100%" stop-color="#11131C"/>
+    </linearGradient>
+    <linearGradient id="kwaRim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A4E69"/>
+      <stop offset="100%" stop-color="#252838"/>
+    </linearGradient>
+    <linearGradient id="kwaViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- App icon squircle matching relaypass flagship family -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#kwaBg)"/>
+  <rect x="5" y="5" width="118" height="118" rx="27" fill="none" stroke="url(#kwaRim)" stroke-width="2"/>
+
+  <!-- Guardrail frame -->
+  <rect x="20" y="22" width="88" height="84" rx="14" fill="#131520" stroke="#2D3248" stroke-width="2"/>
+
+  <!-- Lane 1: Allow (silent pass - emerald) -->
+  <rect x="30" y="34" width="44" height="12" rx="6" fill="#183229" stroke="#34D399" stroke-width="1.8"/>
+  <path d="M 83 37 L 88 42 L 97 33" fill="none" stroke="#34D399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Lane 2: Ask (high-risk brake - amber checkpoint) -->
+  <rect x="30" y="58" width="44" height="12" rx="6" fill="#322818" stroke="#FBBF24" stroke-width="1.8"/>
+  <circle cx="90" cy="64" r="7" fill="none" stroke="#FBBF24" stroke-width="2.8"/>
+  <circle cx="90" cy="64" r="2.2" fill="#FBBF24"/>
+
+  <!-- Lane 3: Deny (hard stop - rose) -->
+  <rect x="30" y="82" width="44" height="12" rx="6" fill="#321B22" stroke="#F87171" stroke-width="1.8"/>
+  <path d="M 85 83 L 95 93 M 95 83 L 85 93" fill="none" stroke="#F87171" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Left vertical rule-precedence rail -->
+  <line x1="22" y1="34" x2="22" y2="94" stroke="url(#kwaViolet)" stroke-width="3" stroke-linecap="round"/>
+</svg>
