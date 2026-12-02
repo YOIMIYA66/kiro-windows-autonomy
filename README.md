@@ -10,7 +10,7 @@
 
 [![CI Tests](https://img.shields.io/github/actions/workflow/status/YOIMIYA66/kiro-windows-autonomy/ci.yml?branch=main&style=flat-square&label=CI&color=2ea043)](https://github.com/YOIMIYA66/kiro-windows-autonomy/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3b82f6?style=flat-square)](LICENSE)
-[![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011%2024H2-1f232b?style=flat-square)](#手动安装与验证)
+[![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011%2024H2-1f232b?style=flat-square)](#安装与验证)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%7C%207+-0078D4?style=flat-square)](#steering-工程规范)
 [![Companion: AI-Net-Guard](https://img.shields.io/badge/Companion-AI--Net--Guard-059669?style=flat-square)](https://github.com/YOIMIYA66/AI-Net-Guard)
 
