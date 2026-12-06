@@ -170,7 +170,7 @@ Invoke-ScriptAnalyzer -Path '<file>' -Settings @{
 </details>
 
 <details>
-<summary><strong>方式 B：PowerShell 手动安装、目录结构与本地回归测试</strong></summary>
+<summary><strong>方式 B：PowerShell 手动安装与本地回归测试</strong></summary>
 
 ```powershell
 # 1. 带时间戳备份原有配置
