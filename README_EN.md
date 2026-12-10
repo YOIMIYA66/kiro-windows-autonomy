@@ -8,11 +8,11 @@
 
 Eliminate probabilistic prompt fatigue — routine builds and read-only checks run silently, while credentials, OS directories, and destructive commands pause for explicit confirmation.
 
-[![CI Tests](https://img.shields.io/github/actions/workflow/status/YOIMIYA66/kiro-windows-autonomy/ci.yml?branch=main&style=flat-square&label=CI&color=2ea043)](https://github.com/YOIMIYA66/kiro-windows-autonomy/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-3b82f6?style=flat-square)](LICENSE)
-[![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011%2024H2-1f232b?style=flat-square)](#installation--verification)
-[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%7C%207+-0078D4?style=flat-square)](#steering-rules)
-[![Companion: AI-Net-Guard](https://img.shields.io/badge/Companion-AI--Net--Guard-059669?style=flat-square)](https://github.com/YOIMIYA66/AI-Net-Guard)
+[![CI Tests](https://github.com/YOIMIYA66/kiro-windows-autonomy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/YOIMIYA66/kiro-windows-autonomy/actions/workflows/ci.yml)
+[![License: MIT](docs/badges/license-mit.svg)](LICENSE)
+[![Windows](docs/badges/windows-10-11-24h2.svg)](#installation--verification)
+[![PowerShell](docs/badges/powershell-5-1-7.svg)](#steering-rules)
+[![Companion: AI-Net-Guard](docs/badges/companion-ai-net-guard.svg)](https://github.com/YOIMIYA66/AI-Net-Guard)
 
 [简体中文](README.md) · **English**
 
